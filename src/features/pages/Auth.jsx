@@ -1,12 +1,16 @@
-import React from 'react'
-import SendOtpForm from '../authentication/SendOtpForm'
+import React from "react";
+import SendOtpForm from "../authentication/SendOtpForm";
+import CheckOtpForm from "../authentication/CheckOtpForm";
 
 function Auth() {
   return (
-    <div className='w-full sm:max-w-sm'>
+    <div className="flex justify-center pt-10">
+      <div className="w-full sm:max-w-sm">
         <SendOtpForm/>
+        <CheckOtpForm />
+      </div>
     </div>
-  )
+  );
 }
 
-export default Auth
+export default Auth;
