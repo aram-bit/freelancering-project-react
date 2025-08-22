@@ -7,7 +7,7 @@ import { getOtp } from "../../services/authService";
 function AuthContainer() {
   const [phoneNumber, setPhoneNumber] = useState("");
   const [step, setStep] = useState(2);
-  const { isPending: isSendingOtp, mutateAsync } = useMutation({
+  const { isPending: isSendingOtp, mutateAsync,data:otpResponse } = useMutation({
     mutationFn: getOtp,
   });
   const sendOtpHandler = async (e) => {
@@ -39,6 +39,7 @@ function AuthContainer() {
             phoneNumber={phoneNumber}
             onBack={() => setStep((s) => s - 1)}
             onResendOtp={sendOtpHandler}
+            otpResponse={otpResponse}
           />
         );
       default:
