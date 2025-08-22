@@ -1,14 +1,9 @@
-import React from "react";
-import SendOtpForm from "../authentication/SendOtpForm";
-import CheckOtpForm from "../authentication/CheckOtpForm";
+import AuthContainer from "../authentication/AuthContainer";
 
 function Auth() {
   return (
     <div className="flex justify-center pt-10">
-      <div className="w-full sm:max-w-sm">
-        <SendOtpForm/>
-        <CheckOtpForm />
-      </div>
+        <AuthContainer />
     </div>
   );
 }
