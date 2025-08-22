@@ -1,34 +1,22 @@
-import React, { useState } from "react";
 import TextField from "../../ui/TextField";
-import { useMutation } from "@tanstack/react-query";
-import { getOtp } from "../../services/authService";
-import toast from "react-hot-toast";
 import Loading from "../../ui/Loading";
 
-function SendOtpForm({ setStep, phoneNumber, onChange = { onChange } }) {
-  const { isPending, data, error, mutateAsync } = useMutation({
-    mutationFn: getOtp,
-  });
-  const sendOtpHandler = async (e) => {
-    e.preventDefault();
-    try {
-      const data = await mutateAsync({ phoneNumber });
-      setStep(2);
-      toast.success(data.message);
-    } catch (error) {
-      toast.error(error?.response?.data?.message);
-    }
-  };
+function SendOtpForm({
+  phoneNumber,
+  onChange = { onChange },
+  onSubmit,
+  isSendingOtp,
+}) {
   return (
     <div>
-      <form className="space-y-4" onSubmit={sendOtpHandler}>
+      <form className="space-y-4" onSubmit={onSubmit}>
         <TextField
           label="شماره موبایل"
           name="phoneNumber"
           value={phoneNumber}
           onChange={onChange}
         />
-        {isPending ? (
+        {isSendingOtp ? (
           <Loading />
         ) : (
           <button className="btn btn--primary w-full" type="submit">

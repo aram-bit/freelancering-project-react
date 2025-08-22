@@ -1,15 +1,32 @@
 import React, { useState } from "react";
 import SendOtpForm from "./SendOtpForm";
 import CheckOtpForm from "./CheckOtpForm";
+import { useMutation } from "@tanstack/react-query";
+import { getOtp } from "../../services/authService";
 
 function AuthContainer() {
   const [phoneNumber, setPhoneNumber] = useState("");
-  const [step, setStep] = useState(1);
+  const [step, setStep] = useState(2);
+  const { isPending: isSendingOtp, mutateAsync } = useMutation({
+    mutationFn: getOtp,
+  });
+  const sendOtpHandler = async (e) => {
+    e.preventDefault();
+    try {
+      const data = await mutateAsync({ phoneNumber });
+      setStep(2);
+      toast.success(data.message);
+    } catch (error) {
+      toast.error(error?.response?.data?.message);
+    }
+  };
   const renderStep = () => {
     switch (step) {
       case 1:
         return (
           <SendOtpForm
+            isSendingOtp={isSendingOtp}
+            onSubmit={sendOtpHandler}
             setStep={setStep}
             phoneNumber={phoneNumber}
             onChange={(e) => setPhoneNumber(e.target.value)}
@@ -18,7 +35,11 @@ function AuthContainer() {
 
       case 2:
         return (
-          <CheckOtpForm phoneNumber={phoneNumber} onBack={() => setStep(s=>s-1)} />
+          <CheckOtpForm
+            phoneNumber={phoneNumber}
+            onBack={() => setStep((s) => s - 1)}
+            onResendOtp={sendOtpHandler}
+          />
         );
       default:
         return null;
