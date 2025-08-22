@@ -17,7 +17,9 @@ function AuthContainer() {
         );
 
       case 2:
-        return <CheckOtpForm phoneNumber={phoneNumber} />;
+        return (
+          <CheckOtpForm phoneNumber={phoneNumber} onBack={() => setStep(s=>s-1)} />
+        );
       default:
         return null;
     }
