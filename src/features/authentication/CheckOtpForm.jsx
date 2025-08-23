@@ -6,12 +6,13 @@ import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import { HiArrowRight } from "react-icons/hi";
 import { CiEdit } from "react-icons/ci";
+import Loading from "../../ui/Loading";
 const RESEND_TIME = 60;
 function CheckOtpForm({ phoneNumber, onBack, onResendOtp, otpResponse }) {
   const [otp, setOtp] = useState("");
   const navigate = useNavigate();
   const [time, setTime] = useState(RESEND_TIME);
-  const { isPending, error, data, mutateAsync } = useMutation({
+  const { isPending, mutateAsync } = useMutation({
     mutationFn: checkOtp,
   });
   const checkOtpHandler = async (e) => {
@@ -77,9 +78,13 @@ function CheckOtpForm({ phoneNumber, onBack, onResendOtp, otpResponse }) {
             borderRadius: "0.5rem",
           }}
         />
-        <button className="btn btn--primary w-full" type="submit">
-          تایید
-        </button>
+        {isPending ? (
+          <Loading />
+        ) : (
+          <button className="btn btn--primary w-full" type="submit">
+            تایید
+          </button>
+        )}
       </form>
     </div>
   );
