@@ -21,7 +21,7 @@ function App() {
         <Route path="/*" element={<NotFound />} />
         <Route path="/" element={<Home />} />
         <Route path="/owner" element={<AppLayOut />}>
-          {/* <Route index element={<Navigate to="dashboard" replace />} /> */}
+          <Route index element={<Navigate to="dashboard" replace />} />
           <Route path="dashboard" element={<OwnerDashboard />} />
           <Route path="projects" element={<Projects />} />
           <Route path="projects/:id" element={<Project />} />

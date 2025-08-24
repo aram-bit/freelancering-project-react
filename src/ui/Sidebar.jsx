@@ -6,13 +6,13 @@ function Sidebar() {
     <div className="bg-secondary-0 row-start-1 row-span-2">
       <ul className="flex flex-col gap-y-4">
         <li>
-          <CustomNavlink to="owner/dashboard">
+          <CustomNavlink to="/owner/dashboard">
             <HiHome />
             <span>خانه</span>
           </CustomNavlink>
         </li>
         <li>
-          <CustomNavlink to="owner/projects">
+          <CustomNavlink to="/owner/projects">
             <HiFolder />
             <span> پروژه ها</span>
           </CustomNavlink>
