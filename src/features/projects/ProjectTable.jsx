@@ -1,11 +1,14 @@
 import React from "react";
 import useOwnerProjects from "./useOwnerProjects";
 import Loading from "../../ui/Loading";
+import truncateText from "../../utils/truncateText";
+import toLocalDateShort from "../../utils/toLocalDateShort";
+import { toPersianNumbersWithComma } from "../../utils/toPersianNumbers";
 
 function ProjectTable() {
-    const { isLoading, projects } = useOwnerProjects();
-    if(isLoading) return <Loading/>
-    if(!projects.length) return <Empty resourceName="پروژه"/>
+  const { isLoading, projects } = useOwnerProjects();
+  if (isLoading) return <Loading />;
+  if (!projects.length) return <Empty resourceName="پروژه" />;
   return (
     <div className="bg-secondary-0 overflow-x-auto">
       <table>
@@ -26,10 +29,10 @@ function ProjectTable() {
           {projects.map((project, index) => (
             <tr key={project._id}>
               <td>{index + 1}</td>
-              <td>{project.title}</td>
+              <td>{truncateText(project.title, 30)}</td>
               <td>{project.category.title}</td>
-              <td>{project.budget}</td>
-              <td>{project.deadline}</td>
+              <td>{toPersianNumbersWithComma(project.budget)}</td>
+              <td>{toLocalDateShort(project.deadline)}</td>
               <td>
                 <div className="flex flex-wrap items-center gap-2 max-w-[200px]">
                   {project.tags.map((tag) => (
