@@ -1,13 +1,15 @@
 import React from "react";
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import Auth from "./features/pages/Auth";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import CompleteProfile from "./features/pages/CompleteProfile";
 import NotFound from "./features/pages/NotFound";
 import { Toaster } from "react-hot-toast";
 import AppLayOut from "./ui/AppLayOut";
-import Owner from "./features/pages/Owner";
 import Home from "./features/pages/Home";
+import OwnerDashboard from "./features/pages/OwnerDashboard";
+import Projects from "./features/pages/Projects";
+import Project from "./features/pages/Project";
 const queryClient = new QueryClient();
 function App() {
   return (
@@ -18,8 +20,11 @@ function App() {
         <Route path="/complete-profile" element={<CompleteProfile />} />
         <Route path="/*" element={<NotFound />} />
         <Route path="/" element={<Home />} />
-        <Route element={<AppLayOut />}>
-          <Route path="/owner" element={<Owner />} />
+        <Route path="/owner" element={<AppLayOut />}>
+          {/* <Route index element={<Navigate to="dashboard" replace />} /> */}
+          <Route path="dashboard" element={<OwnerDashboard />} />
+          <Route path="projects" element={<Projects />} />
+          <Route path="projects/:id" element={<Project />} />
         </Route>
       </Routes>
     </QueryClientProvider>
