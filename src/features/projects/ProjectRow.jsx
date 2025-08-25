@@ -1,10 +1,14 @@
-import React from "react";
+import React, { useState } from "react";
 import Table from "../../ui/Table";
 import truncateText from "../../utils/truncateText";
 import { toPersianNumbersWithComma } from "../../utils/toPersianNumbers";
 import toLocalDateShort from "../../utils/toLocalDateShort";
+import { HiOutlineTrash } from "react-icons/hi";
+import { TbPencil } from "react-icons/tb";
+import Modal from "../../ui/Modal";
 
-function ProjectRow({project,index}) {
+function ProjectRow({ project, index }) {
+  const [isEditOpen, setIsEditOpen] = useState(false);
   return (
     <Table.Row key={project._id}>
       <td>{index + 1}</td>
@@ -29,7 +33,26 @@ function ProjectRow({project,index}) {
           <span className="badge badge--danger">بسته</span>
         )}
       </td>
-      <td>...</td>
+      <td>
+        <div className="flex items-center gap-x-4">
+          <button className="w-5 h-5 text-error">
+            <HiOutlineTrash />
+          </button>
+          <button
+            className="w-5 h-5 text-primary-900"
+            onClick={() => setIsEditOpen(true)}
+          >
+            <TbPencil />
+          </button>
+          <Modal
+            open={isEditOpen}
+            title="modal"
+            onClose={() => setIsEditOpen(false)}
+          >
+            this is modal
+          </Modal>
+        </div>
+      </td>
     </Table.Row>
   );
 }
