@@ -6,9 +6,11 @@ import toLocalDateShort from "../../utils/toLocalDateShort";
 import { HiOutlineTrash } from "react-icons/hi";
 import { TbPencil } from "react-icons/tb";
 import Modal from "../../ui/Modal";
+import ConfirmDelete from "../../ui/ConfirmDelete";
 
 function ProjectRow({ project, index }) {
   const [isEditOpen, setIsEditOpen] = useState(false);
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   return (
     <Table.Row key={project._id}>
       <td>{index + 1}</td>
@@ -35,22 +37,42 @@ function ProjectRow({ project, index }) {
       </td>
       <td>
         <div className="flex items-center gap-x-4">
-          <button className="w-5 h-5 text-error">
-            <HiOutlineTrash />
-          </button>
-          <button
-            className="w-5 h-5 text-primary-900"
-            onClick={() => setIsEditOpen(true)}
-          >
-            <TbPencil />
-          </button>
-          <Modal
-            open={isEditOpen}
-            title="modal"
-            onClose={() => setIsEditOpen(false)}
-          >
-            this is modal
-          </Modal>
+          <>
+            <button
+              className="w-5 h-5 text-error"
+              onClick={() => setIsDeleteOpen(true)}
+            >
+              <HiOutlineTrash />
+            </button>
+            <Modal
+              title={`حذف پروژه ${project.title}`}
+              open={isDeleteOpen}
+              onClose={() => setIsDeleteOpen(false)}
+            >
+              <ConfirmDelete
+                resourceName={project.title}
+                onClose={() => setIsDeleteOpen(false)}
+                disabled={false}
+                onConfirm={() => {}}
+              />
+            </Modal>
+          </>
+          <>
+            {" "}
+            <button
+              className="w-5 h-5 text-primary-900"
+              onClick={() => setIsEditOpen(true)}
+            >
+              <TbPencil />
+            </button>
+            <Modal
+              open={isEditOpen}
+              title={`ویرایش پروژه ${project.title}`}
+              onClose={() => setIsEditOpen(false)}
+            >
+              this is modal
+            </Modal>
+          </>
         </div>
       </td>
     </Table.Row>
