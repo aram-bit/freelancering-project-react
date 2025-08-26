@@ -2,6 +2,7 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import TextField from "../../ui/TextField";
 import TextFieldV2 from "../../ui/TextField-v2";
+import RHFSelect from "../../ui/RHFSelect";
 
 function CreateProjectForm() {
   const {
@@ -53,6 +54,13 @@ function CreateProjectForm() {
             required: "بودجه ضروری است",
           }}
           errors={errors}
+        />
+        <RHFSelect
+          label="دسته بندی"
+          name="category"
+          register={register}
+          required
+          options={[]}
         />
         <button className="btn btn--primary w-full" type="submit">
           تایید
