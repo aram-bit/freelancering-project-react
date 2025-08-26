@@ -1,7 +1,9 @@
 import React from "react";
 import { HiOutlineX } from "react-icons/hi";
+import useOutsideClick from "../features/hooks/useOutsideClick";
 
 function Modal({ open, onClose, title, children }) {
+  const ref = useOutsideClick(onClose);
   return (
     open && (
       <div
@@ -9,6 +11,7 @@ function Modal({ open, onClose, title, children }) {
       h-screen bg-secondary-800 bg-opacity-30 z-50"
       >
         <div
+          ref={ref}
           className="fixed top-1/2 left-1/2 -translate-x-1/2 
           -translate-y-1/2 rounded-lg bg-secondary-0 p-4
          shadow-lg transition-all duration-500 
