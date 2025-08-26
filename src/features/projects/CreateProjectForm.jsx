@@ -4,9 +4,12 @@ import TextField from "../../ui/TextField";
 import TextFieldV2 from "../../ui/TextField-v2";
 import RHFSelect from "../../ui/RHFSelect";
 import { TagsInput } from "react-tag-input-component";
+import DatePickerField from "../../ui/DatePickerField";
 
 function CreateProjectForm() {
   const [tags, setTags] = useState([]);
+  const [date, setDate] = useState(new Date());
+
   const {
     register,
     formState: { errors },
@@ -68,6 +71,7 @@ function CreateProjectForm() {
           <label className="mb-2 block text-secondary-700">تگ ها</label>
           <TagsInput value={tags} onChange={setTags} name="tags" />
         </div>
+        <DatePickerField label="ددلاین" date={date} setDate={setDate} />
         <button className="btn btn--primary w-full" type="submit">
           تایید
         </button>
