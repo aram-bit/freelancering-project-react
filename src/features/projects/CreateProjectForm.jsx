@@ -22,7 +22,35 @@ function CreateProjectForm() {
           required
           validationSchema={{
             required: "عنوان پروژه الزامیست!",
-            minLength: { value: 20, message: "عنوان پروژه حداقل باید 20 کارامتر باشد!" },
+            minLength: {
+              value: 10,
+              message: "عنوان پروژه حداقل باید 10 کاراکتر باشد!",
+            },
+          }}
+          errors={errors}
+        />
+        <TextFieldV2
+          label="توضیحات"
+          name="description"
+          register={register}
+          required
+          validationSchema={{
+            required: "توضیحات پروژه الزامیست!",
+            minLength: {
+              value: 15,
+              message: "حداقل 15 کاراکتر را وارد کنید",
+            },
+          }}
+          errors={errors}
+        />
+        <TextFieldV2
+          label="بودجه"
+          name="budget"
+          type="number"
+          register={register}
+          required
+          validationSchema={{
+            required: "بودجه ضروری است",
           }}
           errors={errors}
         />

@@ -2,10 +2,11 @@ import TextField from "../../ui/TextField";
 import Loading from "../../ui/Loading";
 
 function SendOtpForm({
-  phoneNumber,
-  onChange = { onChange },
+  // phoneNumber,
+  // onChange = { onChange },
   onSubmit,
   isSendingOtp,
+  register
 }) {
   return (
     <div>
@@ -13,8 +14,9 @@ function SendOtpForm({
         <TextField
           label="شماره موبایل"
           name="phoneNumber"
-          value={phoneNumber}
-          onChange={onChange}
+          // value={phoneNumber}
+          // onChange={onChange}
+          register={register}
         />
         {isSendingOtp ? (
           <Loading />
