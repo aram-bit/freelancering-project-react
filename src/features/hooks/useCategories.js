@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import getCategoryApi from "../../services/categoryService";
 
-export default function useCategories(params) {
+export default function useCategories() {
   const { data, isLoading } = useQuery({
     queryKey: ["categories"],
     queryFn: getCategoryApi,

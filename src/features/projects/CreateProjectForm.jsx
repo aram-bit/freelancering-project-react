@@ -1,13 +1,14 @@
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
-import TextField from "../../ui/TextField";
+// import TextField from "../../ui/TextField";
 import TextFieldV2 from "../../ui/TextField-v2";
 import RHFSelect from "../../ui/RHFSelect";
 import { TagsInput } from "react-tag-input-component";
 import DatePickerField from "../../ui/DatePickerField";
 import useCategories from "../hooks/useCategories";
-
-function CreateProjectForm() {
+import useCreateProject from "./useCreateProject";
+import Loading from "../../ui/Loading";
+function CreateProjectForm({ onClose }) {
   const [tags, setTags] = useState([]);
   const [date, setDate] = useState(new Date());
   const { categories } = useCategories();
@@ -15,9 +16,21 @@ function CreateProjectForm() {
     register,
     formState: { errors },
     handleSubmit,
+    reset,
   } = useForm();
+  const { isCreating, createProject } = useCreateProject();
   const onSubmit = (data) => {
-    console.log(data);
+    const newProject = {
+      ...data,
+      deadline: new Date(date).toISOString(),
+      tags,
+    };
+    createProject(newProject, {
+      onSuccess: () => {
+        onClose();
+        reset();
+      },
+    });
   };
   return (
     <div>
@@ -73,9 +86,15 @@ function CreateProjectForm() {
           <TagsInput value={tags} onChange={setTags} name="tags" />
         </div>
         <DatePickerField label="ددلاین" date={date} setDate={setDate} />
-        <button className="btn btn--primary w-full" type="submit">
-          تایید
-        </button>
+        <div className="!mt-8">
+          {isCreating ? (
+            <Loading />
+          ) : (
+            <button className="btn btn--primary w-full" type="submit">
+              تایید
+            </button>
+          )}
+        </div>
       </form>
     </div>
   );
