@@ -1,10 +1,12 @@
-import React from "react";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import TextField from "../../ui/TextField";
 import TextFieldV2 from "../../ui/TextField-v2";
 import RHFSelect from "../../ui/RHFSelect";
+import { TagsInput } from "react-tag-input-component";
 
 function CreateProjectForm() {
+  const [tags, setTags] = useState([]);
   const {
     register,
     formState: { errors },
@@ -62,6 +64,10 @@ function CreateProjectForm() {
           required
           options={[]}
         />
+        <div>
+          <label className="mb-2 block text-secondary-700">تگ ها</label>
+          <TagsInput value={tags} onChange={setTags} name="tags" />
+        </div>
         <button className="btn btn--primary w-full" type="submit">
           تایید
         </button>
