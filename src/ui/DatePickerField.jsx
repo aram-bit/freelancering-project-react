@@ -1,6 +1,6 @@
 import React from "react";
 import DatePicker from "react-multi-date-picker";
-
+import {persian,persian_fa} from "react-date-object/calendars/persian"
 function DatePickerField({ label,date,setDate }) {
   return (
     <div>
