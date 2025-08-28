@@ -8,8 +8,8 @@ import ProjectRow from "./ProjectRow";
 import Table from "../../ui/Table";
 
 function ProjectTableV2() {
-//   const { isLoading, projects } = useOwnerProjects();
-//   if (isLoading) return <Loading />;
+  //   const { isLoading, projects } = useOwnerProjects();
+  //   if (isLoading) return <Loading />;
   const projects = [
     {
       title: "first",
@@ -17,9 +17,10 @@ function ProjectTableV2() {
       budget: 1200,
       deadline: "2020/04/02",
       tags: ["ui", "front"],
-      status:"OPEN",
-      freelancer:"",
-
+      status: "OPEN",
+      freelancer: "",
+      _id: 5,
+      description: "a front end project",
     },
   ];
   if (!projects.length) return <Empty resourceName="پروژه" />;

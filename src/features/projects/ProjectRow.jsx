@@ -8,6 +8,7 @@ import { TbPencil } from "react-icons/tb";
 import Modal from "../../ui/Modal";
 import ConfirmDelete from "../../ui/ConfirmDelete";
 import useRemoveProject from "./useRemoveProject";
+import CreateProjectForm from "./CreateProjectForm";
 
 function ProjectRow({ project, index }) {
   const [isEditOpen, setIsEditOpen] = useState(false);
@@ -76,7 +77,10 @@ function ProjectRow({ project, index }) {
               title={`ویرایش پروژه ${project.title}`}
               onClose={() => setIsEditOpen(false)}
             >
-              this is modal
+              <CreateProjectForm
+                onClose={() => setIsEditOpen(false)}
+                projectToEdit={project}
+              />
             </Modal>
           </>
         </div>
