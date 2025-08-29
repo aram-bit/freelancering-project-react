@@ -17,7 +17,7 @@ function ProjectTableV2() {
       budget: 1200,
       deadline: "2020/04/02",
       tags: ["ui", "front"],
-      status: "OPEN",
+      status: "CLOSE",
       freelancer: "",
       _id: 5,
       description: "a front end project",
@@ -36,6 +36,7 @@ function ProjectTableV2() {
         <th>فریلنسر</th>
         <th>وضعیت</th>
         <th>عملیات</th>
+        <th>درخواست ها</th>
       </Table.Header>
       <Table.Body>
         {projects.map((project, index) => (
