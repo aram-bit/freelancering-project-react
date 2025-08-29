@@ -9,6 +9,7 @@ import Modal from "../../ui/Modal";
 import ConfirmDelete from "../../ui/ConfirmDelete";
 import useRemoveProject from "./useRemoveProject";
 import CreateProjectForm from "./CreateProjectForm";
+import ToggleprojectStatus from "./ToggleprojectStatus";
 
 function ProjectRow({ project, index }) {
   const [isEditOpen, setIsEditOpen] = useState(false);
@@ -32,11 +33,12 @@ function ProjectRow({ project, index }) {
       </td>
       <td>{project.freelancer?.name || "-"}</td>
       <td>
-        {project.status === "OPEN" ? (
+        <ToggleprojectStatus project={project} />
+        {/* {project.status === "OPEN" ? (
           <span className="badge badge--success">باز</span>
         ) : (
           <span className="badge badge--danger">بسته</span>
-        )}
+        )} */}
       </td>
       <td>
         <div className="flex items-center gap-x-4">
@@ -65,7 +67,6 @@ function ProjectRow({ project, index }) {
             </Modal>
           </>
           <>
-            {" "}
             <button
               className="w-5 h-5 text-primary-900"
               onClick={() => setIsEditOpen(true)}
