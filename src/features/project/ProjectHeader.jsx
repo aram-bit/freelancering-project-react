@@ -1,6 +1,7 @@
 import React from "react";
 import { HiArrowRight } from "react-icons/hi";
 import useMoveBack from "../hooks/useMoveBack";
+import ProposalsTable from "./ProposalsTable";
 
 function ProjectHeader({ project }) {
     const moveBack=useMoveBack()
