@@ -1,0 +1,53 @@
+import React from "react";
+import RHFSelect from "../../ui/RHFSelect";
+import { useForm } from "react-hook-form";
+import useChangeProposalStatus from "./useChangeProposalStatus";
+import { useQueryClient } from "@tanstack/react-query";
+import { useParams } from "react-router-dom";
+import Loading from "../../ui/Loading";
+const options = [
+  { value: 0, label: "رد شده" },
+  { value: 1, label: "در انتظار تایید" },
+  { value: 2, label: "تایید شده" },
+];
+function ChangeProposalStatus({ proposalId, onClose }) {
+  const { register, handleSubmit } = useForm();
+  const { id: projectId } = useParams();
+  const { isUpdating, changeProposalStatus } = useChangeProposalStatus();
+  const queryClient = useQueryClient();
+  const onSubmit = (data) => {
+    changeProposalStatus(
+      { id: proposalId, data },
+      {
+        onSuccess: () => {
+          onClose();
+          queryClient.invalidateQueries({ queryKey: ["project", projectId] });
+        },
+      }
+    );
+  };
+  return (
+    <div>
+      <form onSubmit={handleSubmit(onSubmit)}>
+        <RHFSelect
+          name="status"
+          label="تغییر وضعیت"
+          register={register}
+          required
+          options={[]}
+        />
+        <div className="!mt-8">
+          {isUpdating ? (
+            <Loading />
+          ) : (
+            <button className="btn btn--primary w-full" type="submit">
+              تایید
+            </button>
+          )}
+        </div>
+      </form>
+    </div>
+  );
+}
+
+export default ChangeProposalStatus;
