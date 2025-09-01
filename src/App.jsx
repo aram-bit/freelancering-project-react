@@ -10,24 +10,28 @@ import Home from "./features/pages/Home";
 import OwnerDashboard from "./features/pages/OwnerDashboard";
 import Projects from "./features/pages/Projects";
 import Project from "./features/pages/Project";
+import { DarkModeProvider } from "./context/darkModeContext";
 const queryClient = new QueryClient();
 function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <Toaster />
-      <Routes>
-        <Route path="/auth" element={<Auth />} />
-        <Route path="/complete-profile" element={<CompleteProfile />} />
-        <Route path="/*" element={<NotFound />} />
-        <Route path="/" element={<Home />} />
-        <Route path="/owner" element={<AppLayOut />}>
-          <Route index element={<Navigate to="dashboard" replace />} />
-          <Route path="dashboard" element={<OwnerDashboard />} />
-          <Route path="projects" element={<Projects />} />
-          <Route path="projects/:id" element={<Project />} />
-        </Route>
-      </Routes>
-    </QueryClientProvider>
+    <DarkModeProvider>
+      {" "}
+      <QueryClientProvider client={queryClient}>
+        <Toaster />
+        <Routes>
+          <Route path="/auth" element={<Auth />} />
+          <Route path="/complete-profile" element={<CompleteProfile />} />
+          <Route path="/*" element={<NotFound />} />
+          <Route path="/" element={<Home />} />
+          <Route path="/owner" element={<AppLayOut />}>
+            <Route index element={<Navigate to="dashboard" replace />} />
+            <Route path="dashboard" element={<OwnerDashboard />} />
+            <Route path="projects" element={<Projects />} />
+            <Route path="projects/:id" element={<Project />} />
+          </Route>
+        </Routes>
+      </QueryClientProvider>
+    </DarkModeProvider>
   );
 }
 
