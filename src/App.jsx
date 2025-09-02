@@ -11,6 +11,7 @@ import OwnerDashboard from "./features/pages/OwnerDashboard";
 import Projects from "./features/pages/Projects";
 import Project from "./features/pages/Project";
 import { DarkModeProvider } from "./context/darkModeContext";
+import OwnerLayout from "./features/owner/OwnerLayout";
 const queryClient = new QueryClient();
 function App() {
   return (
@@ -23,7 +24,7 @@ function App() {
           <Route path="/complete-profile" element={<CompleteProfile />} />
           <Route path="/*" element={<NotFound />} />
           <Route path="/" element={<Home />} />
-          <Route path="/owner" element={<AppLayOut />}>
+          <Route path="/owner" element={<OwnerLayout />}>
             <Route index element={<Navigate to="dashboard" replace />} />
             <Route path="dashboard" element={<OwnerDashboard />} />
             <Route path="projects" element={<Projects />} />
