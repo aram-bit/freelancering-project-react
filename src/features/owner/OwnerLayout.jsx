@@ -7,12 +7,12 @@ function OwnerLayout() {
   return (
     <AppLayOut>
       <Sidebar>
-        <CustomNavlink to="/owner/dashboard">
+        <CustomNavlink to="dashboard">
           <HiHome />
           <span>خانه</span>
         </CustomNavlink>
 
-        <CustomNavlink to="/owner/projects">
+        <CustomNavlink to="projects">
           <HiFolder />
           <span> پروژه ها</span>
         </CustomNavlink>

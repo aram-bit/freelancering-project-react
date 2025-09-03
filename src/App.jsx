@@ -12,6 +12,10 @@ import Projects from "./features/pages/Projects";
 import Project from "./features/pages/Project";
 import { DarkModeProvider } from "./context/darkModeContext";
 import OwnerLayout from "./features/owner/OwnerLayout";
+import FreelancerDashboard from "./features/pages/FreelancerDashboard";
+import Proposals from "./features/pages/Proposals";
+import SubmittedProjects from "./features/pages/SubmittedProjects";
+import FreelancerLayout from "./features/freelancer/FreelancerLayout";
 const queryClient = new QueryClient();
 function App() {
   return (
@@ -29,6 +33,12 @@ function App() {
             <Route path="dashboard" element={<OwnerDashboard />} />
             <Route path="projects" element={<Projects />} />
             <Route path="projects/:id" element={<Project />} />
+          </Route>
+          <Route path="/freelancer" element={<FreelancerLayout />}>
+            <Route index element={<Navigate to="dashboard" replace />} />
+            <Route path="dashboard" element={<FreelancerDashboard />} />
+            <Route path="proposals" element={<Proposals />} />
+            <Route path="projects" element={<SubmittedProjects />} />
           </Route>
         </Routes>
       </QueryClientProvider>

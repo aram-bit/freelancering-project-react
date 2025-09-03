@@ -7,13 +7,10 @@ import {
 import Stat from "./Stat";
 
 function Stats() {
-  const numOfProjects = projects.length;
-  const numOfAcceptedProjects = projects.filter((p) => p.status === 2).length;
-  const numOfProposals = projects.reduce(
-    (acc, curr) => curr.proposals.length + acc,
-    0
-  );
-
+  const numOfProjects = 20;
+  const numOfAcceptedProjects = 9;
+  const numOfProposals = 3;
+  return (
     <div className="grid grid-cols-3 gap-8">
       <Stat
         color="primary"
