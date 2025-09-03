@@ -1,9 +1,8 @@
-import React from 'react'
+import React from "react";
+import DashboardLayout from "../owner/DashboardLayout";
 
 function OwnerDashboard() {
-  return (
-    <div>OwnerDashboard</div>
-  )
+  return <DashboardLayout />;
 }
 
-export default OwnerDashboard
+export default OwnerDashboard;
