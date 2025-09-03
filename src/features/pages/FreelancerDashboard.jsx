@@ -1,9 +1,12 @@
-import React from 'react'
+import React from "react";
+import DashboardLayout from "../freelancer/DashboardLayout";
 
 function FreelancerDashboard() {
   return (
-    <div>FreelancerDashboard</div>
-  )
+    <div>
+      <DashboardLayout />
+    </div>
+  );
 }
 
-export default FreelancerDashboard
+export default FreelancerDashboard;
