@@ -1,8 +1,13 @@
 import React from 'react'
+import ProjectHeader from '../freelancer/project/ProjectHeader'
+import ProjectTable from '../freelancer/project/ProjectTable'
 
 function SubmittedProjects() {
   return (
-    <div>SubmittedProjects</div>
+    <div>
+      <ProjectHeader/>
+      <ProjectTable/>
+    </div>
   )
 }
 
