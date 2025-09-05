@@ -3,6 +3,9 @@ import Table from "../../../ui/Table";
 import truncateText from "../../../utils/truncateText";
 import { toPersianNumbersWithComma } from "../../../utils/toPersianNumbers";
 import toLocalDateShort from "../../../utils/toLocalDateShort";
+import Modal from "../../../ui/Modal";
+import { useState } from "react";
+import CreateProposal from "../../proposals/CreateProposal";
 const projectStatus = {
   OPEN: {
     label: "باز",
@@ -10,22 +13,33 @@ const projectStatus = {
   },
   CLOSED: { label: "بسته", className: "badge--danger" },
 };
-function ProjectRow({ project,index }) {
-  const { status } = project;
+function ProjectRow({ project, index }) {
+  const { status, title, budget, deadline } = project;
+  const [open, setOpen] = useState(false);
   return (
     <Table.Row key={project._id}>
       <td>{index + 1}</td>
-      <td>{truncateText(project.title, 30)}</td>
-      <td>{toPersianNumbersWithComma(project.budget)}</td>
-      <td>{toLocalDateShort(project.deadline)}</td>
+      <td>{truncateText(title, 30)}</td>
+      <td>{toPersianNumbersWithComma(budget)}</td>
+      <td>{toLocalDateShort(deadline)}</td>
       <td>
         <span className={`badge ${projectStatus[status].className}`}>
           {projectStatus[status].label}
         </span>
       </td>
       <td>
-        <button>
-          <MdAssignmentAdd className="w-5 h-5 text-purple-900"/>
+        <Modal
+          open={open}
+          onClose={() => setOpen(false)}
+          title={`درخواست انجام پروژه${title}`}
+        >
+          <CreateProposal
+            onClose={() => setOpen(false)}
+            projectId={project._id}
+          />
+        </Modal>
+        <button onClick={() => setOpen(true)}>
+          <MdAssignmentAdd className="w-5 h-5 text-purple-900" />
         </button>
       </td>
     </Table.Row>
