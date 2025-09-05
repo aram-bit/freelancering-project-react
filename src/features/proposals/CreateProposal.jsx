@@ -3,14 +3,16 @@ import { useForm } from "react-hook-form";
 import TextFieldV2 from "../../ui/TextField-v2";
 import Loading from "../../ui/Loading";
 import { Button } from "@headlessui/react";
+import useCreateProposal from "./useCreateProposal";
 function CreateProposal({ onClose, projectId }) {
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm();
+  const { isCreating, createProposal } = useCreateProposal();
   const onSubmit = (data) => {
-    console.log(data);
+    createProposal({ ...data, projectId }, { onSuccess: onClose() });
   };
   return (
     <div>
