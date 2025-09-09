@@ -16,6 +16,7 @@ import FreelancerDashboard from "./features/pages/FreelancerDashboard";
 import Proposals from "./features/pages/Proposals";
 import SubmittedProjects from "./features/pages/SubmittedProjects";
 import FreelancerLayout from "./features/freelancer/FreelancerLayout";
+import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 const queryClient = new QueryClient();
 function App() {
   return (
@@ -23,6 +24,7 @@ function App() {
       {" "}
       <QueryClientProvider client={queryClient}>
         <Toaster />
+        <ReactQueryDevtools initialIsOpen={false} />{" "}
         <Routes>
           <Route path="/auth" element={<Auth />} />
           <Route path="/complete-profile" element={<CompleteProfile />} />
