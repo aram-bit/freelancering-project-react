@@ -19,7 +19,7 @@ app.interceptors.response.use(
           withCredentials: true,
         });
         if (data) return app(originalConfig);
-      } catch (error) {
+      } catch (err) {
         return Promise.reject(err);
       }
     }
