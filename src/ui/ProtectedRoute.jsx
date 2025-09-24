@@ -5,12 +5,14 @@ import Loading from "../ui/Loading";
 function ProtectedRoute({ children }) {
   const navigate = useNavigate();
   //   1.load the Authenticated user
-  const { isLoading, isAuthenticated, isAuthorized } = useAuthorize();
+  const { isLoading, isAuthenticated, isAuthorized, isVerified } =
+    useAuthorize();
   // 2.check if is Authorized or not
   useEffect(() => {
     if (!isAuthenticated && !isLoading) navigate("/auth");
-    if (!isAuthorized && !isLoading) navigate("/not-access",{replace:true});
-  }, [isAuthenticated, isAuthorized, isLoading, navigate]);
+    if (!isVerified && !isLoading) navigate("/not-access");
+    if (!isAuthorized && !isLoading) navigate("/not-access", { replace: true });
+  }, [isAuthenticated, isAuthorized, isLoading, navigate,isVerified]);
   //   3.while loading show loading
   if (isLoading)
     return (
